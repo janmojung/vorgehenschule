@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinderschutz: Vorgehen in der Schule · Übung</title>
+<style>
+:root{
+  --ink:#1f2430; --muted:#5d6372; --bg:#f5f4f0; --card:#fff; --line:#e2dfd8; --soft:#faf9f6;
+  --ok:#2e7d5b; --okbg:#e8f5ee; --no:#b4533a; --nobg:#fcefea; --mid:#8a6d12; --midbg:#fbf5df;
+  --t:#2A415F; --tbg:#eaf0f7;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+header.top{position:sticky;top:0;z-index:10;background:rgba(245,244,240,.96);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:.55rem 1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:.95rem;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.steps{display:flex;gap:.3rem;flex-wrap:wrap;margin-left:auto}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.18rem .65rem;font-size:.78rem;color:var(--muted)}
+.pill.on{background:var(--t);border-color:var(--t);color:#fff}
+main{max-width:900px;margin:0 auto;padding:1.3rem 1rem 4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;margin:0 0 1rem}
+h1{font-size:1.65rem;line-height:1.25;margin:.15rem 0 .55rem;letter-spacing:-.01em}
+h2{font-size:1.22rem;line-height:1.3;margin:1.4rem 0 .6rem}
+h3{font-size:1.02rem;margin:1rem 0 .45rem}
+.card>h3:first-child{margin-top:0}
+p{margin:.35rem 0 .7rem}
+.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--t);font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.time{display:inline-block;font-size:.74rem;font-weight:600;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 .4rem;margin-left:.45rem;vertical-align:2px;text-transform:none;letter-spacing:0}
+textarea{width:100%;font:inherit;font-size:.95rem;border:1px solid #cdc9bf;border-radius:10px;padding:.6rem .75rem;background:#fff;color:var(--ink);resize:vertical;min-height:3.5rem}
+textarea:focus{outline:2px solid var(--t);outline-offset:1px;border-color:var(--t)}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{border:1px solid var(--t);background:var(--t);color:#fff;border-radius:10px;padding:.5rem 1.05rem;font-weight:600}
+.btn.ghost{background:#fff;color:var(--t)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:0;color:var(--t);text-decoration:underline;font-size:inherit}
+.row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.7rem}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
+.case{border-left:5px solid var(--t);background:#fff;border-radius:0 12px 12px 0;padding:.9rem 1.15rem;margin:0 0 1rem;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.case .who{font-weight:700;display:block;margin-bottom:.2rem}
+.case p{margin:0}
+.choice{display:flex;flex-direction:column;gap:.45rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.55rem .8rem;line-height:1.4}
+.chips .opt{padding:.4rem .75rem}
+.opt:hover:not([disabled]){border-color:var(--t)}
+.opt.sel{border-color:var(--t);background:var(--tbg);box-shadow:inset 0 0 0 1px var(--t)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt[disabled]{cursor:default;color:var(--ink)}
+.opt .lt{display:inline-block;width:1.4rem;font-weight:700;color:var(--muted)}
+.fb{border-radius:10px;padding:.65rem .9rem;margin-top:.6rem;font-size:.94rem}
+.fb.ok{background:var(--okbg);border:1px solid #bfe0cf}
+.fb.no{background:var(--nobg);border:1px solid #f0cdc2}
+.fb.mid{background:var(--midbg);border:1px solid #eedc9f}
+.fb p{margin:.25rem 0}
+.kern{background:#fff;border:1px solid var(--line);border-left:5px solid var(--t);border-radius:0 12px 12px 0;padding:.9rem 1.15rem;margin:0 0 1rem}
+.kern h3{margin-top:0}
+.kern ul,.kern ol{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.kern li{margin:.3rem 0}
+.hint{background:#fff8e6;border:1px solid #f0dfae;border-radius:10px;padding:.6rem .9rem;font-size:.92rem;margin:.6rem 0}
+.stop{background:#2b2f3a;color:#fff;border-radius:12px;padding:.9rem 1.15rem;margin:1rem 0}
+.stop b{color:#F0C766}
+.q{margin:0 0 1.1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.q .qt{font-weight:650;margin-bottom:.5rem}
+.score{font-weight:700}
+.prog{display:flex;gap:.3rem;margin:.3rem 0 .9rem;flex-wrap:wrap}
+.prog span{width:26px;height:6px;border-radius:3px;background:var(--line)}
+.prog span.on{background:var(--t)}
+.prog span.done{background:#9fb0c6}
+.hero{padding:1.4rem 1.5rem}
+table.plan{width:100%;border-collapse:collapse;font-size:.92rem}
+table.plan td,table.plan th{padding:.35rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plan th{font-size:.8rem;color:var(--muted);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.icard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;text-align:left;font-size:.94rem}
+.icard.closed{background:var(--soft);border-style:dashed}
+.icard .h{font-weight:700;display:block;margin-bottom:.25rem}
+.chk{display:flex;gap:.6rem;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.55rem .8rem;width:100%}
+.chk .box{flex:0 0 18px;height:18px;border:2px solid #9a968d;border-radius:4px;margin-top:.15rem}
+.chk.sel{border-color:var(--t);background:var(--tbg)}
+.chk.sel .box{background:var(--t);border-color:var(--t)}
+.chk.right{border-color:var(--ok)} .chk.wrong{border-color:var(--no)}
+/* Teil 1: Reihenfolge */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.colh{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 .4rem}
+.seq{list-style:none;padding:0;margin:0}
+.seq li{display:flex;gap:.5rem;align-items:center;border:1.5px solid var(--t);background:var(--tbg);border-radius:10px;padding:.45rem .6rem;margin:0 0 .45rem;line-height:1.35}
+.seq li .n{flex:0 0 1.6rem;height:1.6rem;border-radius:50%;background:var(--t);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.seq li .tx{flex:1}
+.seq li .ctl{display:flex;gap:.2rem;flex:0 0 auto}
+.seq li .ctl button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 .42rem;font-size:.85rem;line-height:1.6}
+.seq li .ctl button[disabled]{opacity:.35;cursor:default}
+.empty{border:1.5px dashed var(--line);border-radius:10px;padding:.8rem;color:var(--muted);font-size:.9rem;text-align:center}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:.4rem .8rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--line)}
+.mrow:first-of-type{border-top:0}
+.mrow .fb{grid-column:1/-1;margin:0}
+.fuss{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.55rem;margin-top:.3rem}
+@media (max-width:760px){
+  html{font-size:16px}
+  .two,.cards{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr}
+}
+@media print{
+  header.top,.no-print{display:none!important}
+  body{background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top no-print"><div class="top-in" id="topbar"></div></header>
+<main id="app"><noscript>Diese App braucht JavaScript. Bitte in einem aktuellen Browser öffnen (Chrome, Edge, Firefox, Safari).</noscript></main>
+<script>
+'use strict';
+/* =====================================================================
+   INHALTE
+   ===================================================================== */
+
+/* ------------------------------------------------- Teil 1: Muss, soll, darf */
+const MODAL_OPTS = ['muss','soll','darf'];
+const MODAL = [
+  {t:'Die Situation mit dem Kind und den Eltern erörtern', r:'soll', f:'§ 4 Abs. 1 KKG: Lehrkräfte „sollen“ die Situation erörtern – außer, das stellt den Schutz des Kindes in Frage.'},
+  {t:'Sich von einer insoweit erfahrenen Fachkraft beraten lassen', r:'darf', f:'§ 4 Abs. 2 KKG gibt einen Anspruch auf Beratung – ein Recht, keine Pflicht. Klug ist es trotzdem fast immer.'},
+  {t:'Die Daten für diese Beratung pseudonymisieren', r:'muss', f:'§ 4 Abs. 2 KKG: Vor der Übermittlung „sind“ die Daten „zu pseudonymisieren“.'},
+  {t:'Als einzelne Lehrkraft das Jugendamt informieren', r:'darf', f:'§ 4 Abs. 3 KKG: Lehrkräfte „sind befugt“. Die Befugnis rechtfertigt die Weitergabe trotz Schweigepflicht.'},
+  {t:'Als Schule das Jugendamt informieren (Baden-Württemberg)', r:'soll', f:'§ 85 Abs. 3 SchG: Die Schule „soll“ informieren – bei gewichtigen Anhaltspunkten der Regelfall, in der Regel nach Anhörung der Eltern.'},
+  {t:'Die Betroffenen vorab auf die Mitteilung hinweisen', r:'muss', f:'§ 4 Abs. 3 KKG: Die Betroffenen „sind“ vorab „hinzuweisen“ – es sei denn, der wirksame Schutz des Kindes würde dadurch in Frage gestellt.'}
+];
+const MODAL_FUSS = '<b>muss</b> = gesetzliche Pflicht · <b>soll</b> = Regelfall, abweichen nur in begründeten Ausnahmen · <b>darf</b> = Recht oder Befugnis';
+
+const AUSN = [
+  {q:'Wann dürfen Sie vom schrittweisen Vorgehen abweichen und das Gespräch mit den Eltern auslassen?', o:[
+    {t:'Wenn die Eltern beim letzten Elternabend unfreundlich waren.', f:'Unfreundlichkeit ist kein Grund. Maßstab ist allein der Schutz des Kindes.'},
+    {t:'Wenn das Gespräch den wirksamen Schutz des Kindes in Frage stellen würde – etwa bei akuter Gefahr oder wenn ein Elternteil selbst verdächtigt wird.', ok:true, f:'Genau diese Ausnahme sieht § 4 Abs. 1 KKG vor. Dann gilt: zuerst Schulleitung, ieF bzw. Jugendamt.'},
+    {t:'Wenn die Schulleitung keine Zeit für ein Gespräch hat.', f:'Organisatorische Gründe rechtfertigen keine Abweichung.'},
+    {t:'Nie – das Elterngespräch ist immer Pflicht.', f:'Das Gesetz macht ausdrücklich eine Ausnahme, wenn das Gespräch das Kind gefährden würde.'}]}
+];
+
+/* ------------------------------------------------- Teil 2: Fälle */
+const Q1 = ['keine gewichtigen Anhaltspunkte', 'gewichtige Anhaltspunkte – latente Gefährdung', 'gewichtige Anhaltspunkte – akute Gefährdung'];
+const Q2 = [
+  'Aufmerksam bleiben: beobachten, dokumentieren, Gespräch anbieten – keine Mitteilung',
+  'Schrittweise nach § 4 KKG: Schulleitung, ieF, Gespräch mit Kind und Eltern',
+  'Sofort Schulleitung und ieF bzw. Jugendamt – Eltern oder Verdächtige zunächst nicht ansprechen',
+  'Gefahr im Verzug: sofort Schulleitung und Jugendamt bzw. Polizei – Kind nicht allein lassen'
+];
+const FAELLE = [
+  {who:'Tom, 6 Jahre, 1. Klasse', text:'Tom hat seit Tagen Zahnschmerzen, mehrere Zähne sind sichtbar kariös. Als Sie seine Mutter darauf ansprechen, erschrickt sie: Tom habe nichts gesagt. Am nächsten Tag zeigt sie Ihnen die Bestätigung für einen Zahnarzttermin.',
+   a:0, accA:[], b:0, accB:[],
+   f1:'Ein Versorgungsmangel – aber die Mutter reagiert sofort. Gewichtig würden die Anhaltspunkte erst, wenn die Versorgung dauerhaft ausbliebe.',
+   f2:'Aufmerksam bleiben genügt; das Gespräch mit der Mutter war genau richtig. Kinderschutz heißt nicht, bei jedem Mangel das Jugendamt einzuschalten.'},
+  {who:'Jonas, 7 Jahre, 2. Klasse', text:'Jonas erzählt beiläufig, sein Vater habe ihn gestern „mit dem Gürtel“ geschlagen. Am Unterarm sind Striemen zu sehen. Als der Unterricht endet, sagt er, er wolle nicht nach Hause.',
+   a:2, accA:[], b:3, accB:[],
+   f1:'Verletzung, Schilderung und Angst vor dem Heimweg: Ein weiterer Schaden steht unmittelbar bevor.',
+   f2:'Das schrittweise Vorgehen entfällt, ein Elterngespräch würde Jonas gefährden (§ 4 Abs. 1 KKG). Die Schulleitung informiert sofort das Jugendamt, außerhalb der Dienstzeiten den Bereitschaftsdienst oder die Polizei. Jonas nicht allein lassen; die Verletzung beschreiben, nicht untersuchen.'},
+  {who:'Emre, 10 Jahre, 4. Klasse', text:'Emre ist seit einigen Wochen still und zurückgezogen, seine Noten fallen ab. Sonst fällt nichts auf. Ein Kollege meint: „Da stimmt doch was zu Hause nicht.“',
+   a:0, accA:[], b:0, accB:[],
+   f1:'Rückzug und Leistungsabfall sind unspezifisch und haben viele mögliche Ursachen. Die Vermutung des Kollegen ist kein gewichtiger Anhaltspunkt.',
+   f2:'Aufmerksam bleiben: beobachten und dokumentieren, Emre ein Gespräch anbieten, mit den Eltern über die schulischen Sorgen sprechen, die Schulsozialarbeit einbeziehen. Eine anonyme Fallberatung ist jederzeit möglich.'},
+  {who:'Lena, 13 Jahre, 7. Klasse', text:'Lena vertraut Ihnen an, der neue Freund ihrer Mutter komme nachts in ihr Zimmer, sie habe Angst vor ihm. Sie bittet Sie, niemandem etwas zu sagen.',
+   a:1, accA:[2], b:2, accB:[3],
+   f1:'Hinweis auf mögliche sexualisierte Gewalt durch eine Person im Haushalt: gewichtig. Ob es akut ist, hängt etwa davon ab, ob Lena heute Angst hat, nach Hause zu gehen – das gehört zur Einschätzung.',
+   f2:'Keine Geheimhaltung versprechen, nicht nach Details fragen. Die Mutter und ihren Partner nicht ansprechen – das könnte Lena gefährden. Sofort Schulleitung und ieF bzw. eine Fachberatungsstelle einbeziehen, zeitnah das Jugendamt; Lena über jeden Schritt informieren.'},
+  {who:'Nele, 9 Jahre, 3. Klasse', text:'Nele kommt oft zu spät und übermüdet. Sie erzählt, ihre Eltern stritten nachts laut, und „letzte Woche war wieder die Polizei da“.',
+   a:1, accA:[], b:1, accB:[2],
+   f1:'Miterlebte Partnerschaftsgewalt ist eine Form der Gefährdung. Hier gibt es konkrete Anhaltspunkte bei Nele: Müdigkeit, Verspätungen, wiederholte Polizeieinsätze. Meist latent.',
+   f2:'Schrittweise, aber mit Vorsicht: Beratung durch die ieF, ein Gespräch mit Nele. Beim Elterngespräch auf die Sicherheit des gewaltbetroffenen Elternteils achten und nicht beide gemeinsam einladen. Nach Polizeieinsätzen ist das Jugendamt oft schon informiert – darauf verlässt sich die Schule aber nicht.'},
+  {who:'David, 8 Jahre, 2. Klasse', text:'Nach dem Nachmittagsunterricht holt Davids Vater ihn ab. Er riecht stark nach Alkohol, schwankt und will mit David ins Auto steigen. Als Sie ihn ansprechen, wird er laut.',
+   a:2, accA:[], b:3, accB:[],
+   f1:'Unmittelbare Gefahr: eine Autofahrt unter Alkoholeinfluss.',
+   f2:'Gefahr im Verzug: Schulleitung und Polizei (110) informieren – die Polizei kann die Fahrt verhindern. Sich selbst nicht in Gefahr bringen; die Mutter oder eine andere sorgeberechtigte Person anrufen. Danach das Jugendamt informieren und alles dokumentieren.'},
+  {who:'Amira, 15 Jahre, 9. Klasse', text:'Amira vertraut Ihnen an, dass sie in den Sommerferien im Herkunftsland ihrer Eltern verheiratet werden soll. Sie will das nicht und hat Angst. Die Ferien beginnen in drei Wochen.',
+   a:1, accA:[2], b:2, accB:[3],
+   f1:'Drohende Zwangsverheiratung: gewichtig. Spätestens kurz vor der Ausreise wird es akut – die Zeit drängt.',
+   f2:'Die Eltern nicht ansprechen: Das kann Amira gefährden und eine frühere Ausreise auslösen. Sofort Schulleitung und Jugendamt einbeziehen, eine Fachberatungsstelle hinzuziehen. Amira über jeden Schritt informieren.'}
+];
+
+/* ------------------------------------------------- Teil 3: Transferfall Mia */
+const MIA_START = 'Vor einer Woche hat Mias Mutter zugesagt, sich bei der Erziehungsberatung zu melden. Das ist nicht passiert. Seitdem hat Mia zweimal unentschuldigt gefehlt, trägt seit Tagen dieselbe Kleidung und ist im Unterricht eingeschlafen. In der Pause erzählt sie: „Mama liegt nur noch im Bett. Abends mache ich Leon ein Brot.“ Leon ist ihr Bruder, drei Jahre alt. Sie sind Mias Klassenlehrerin oder Klassenlehrer.';
+const MIA = [
+  {lab:'Erster Schritt', type:'single', start:true, q:'Was tun Sie zuerst?', rec:1, o:[
+    {t:'Sofort das Jugendamt anrufen.', c:'mid', f:'Nicht falsch – aber es liegt keine akute Gefahr vor. Damit überspringen Sie Schritte, die das Gesetz vorsieht und die oft mehr bewirken: Beratung, Gespräch, Hilfe.'},
+    {t:'Ihre Beobachtungen und Mias Satz notieren, die Schulleitung informieren und eine Beratung durch die insoweit erfahrene Fachkraft vereinbaren.', c:'ok', f:'Ein guter Anfang: Sie dokumentieren, bleiben nicht allein und holen sich fachlichen Rat – pseudonymisiert.'},
+    {t:'Mia fragen, ob ihre Mutter krank ist oder Alkohol trinkt.', c:'no', f:'Das ist eine Suggestivfrage. Sie legt Mia Antworten nahe und setzt sie unter Druck. Zuhören ja, ausfragen nein.'},
+    {t:'Noch eine Woche abwarten – die Mutter hatte ja Hilfe zugesagt.', c:'no', f:'Die Zusage wurde nicht eingehalten, und die Anhaltspunkte nehmen zu. Abwarten lässt die Lage sich verfestigen.'}]},
+  {lab:'Mias Bitte', type:'single', text:'Am nächsten Tag kommt Mia nach der Stunde zu Ihnen. Leise sagt sie: „Aber du sagst das keinem, oder? Sonst komme ich ins Heim.“', q:'Was antworten Sie?', rec:1, o:[
+    {t:'„Versprochen, das bleibt unter uns.“', c:'no', f:'Dieses Versprechen können Sie nicht halten. Bricht es, verliert Mia das Vertrauen – auch in andere Erwachsene.'},
+    {t:'„Das kann ich dir nicht versprechen. Vielleicht muss ich mit jemandem sprechen, damit es euch besser geht. Aber ich sage dir vorher Bescheid.“', c:'ok', f:'Ehrlich und entlastend: Mia weiß, woran sie ist, und behält ein Stück Kontrolle.'},
+    {t:'„Keine Sorge, ins Heim kommen nur Kinder, deren Eltern ganz schlimme Dinge tun.“', c:'mid', f:'Gut gemeint, aber Sie wissen nicht, was passieren wird – und Mia hört vielleicht heraus, dass ihre Mutter doch etwas Schlimmes tut. Besser ehrlich sagen, was Sie als Nächstes tun.'},
+    {t:'„Darüber reden wir besser nicht, das ist Sache deiner Mama.“', c:'no', f:'Damit weisen Sie Mia ab. Kinder, die abgewiesen werden, erzählen oft lange niemandem mehr etwas.'}]},
+  {lab:'Informationen', type:'cards', cards:[
+    {h:'Beratung durch die ieF', t:'Die Fachkraft sieht gewichtige Anhaltspunkte für eine beginnende Vernachlässigung und Hinweise auf eine Erkrankung der Mutter, aber keine akute Gefahr. Ihre Empfehlung: zeitnah ein Elterngespräch, konkrete Hilfe anbieten, eine Vereinbarung mit Frist treffen.'},
+    {h:'Einladungen', t:'Sie laden die Mutter zweimal schriftlich und einmal telefonisch zum Gespräch ein. Sie reagiert nicht.'},
+    {h:'Klassenkonferenz', t:'Die Klassenkonferenz unter Vorsitz der Schulleiterin stellt gewichtige Anhaltspunkte für eine Gefährdung fest.'}],
+   q:'Was tun Sie jetzt?', rec:0, o:[
+    {t:'Die Mutter erneut einladen – mit dem Hinweis, dass die Schule sonst das Jugendamt informiert.', c:'ok', f:'Genau diesen Weg eröffnet § 85 Abs. 4 SchG. Er ist transparent und gibt der Mutter eine letzte Chance.'},
+    {t:'Ohne weiteren Kontakt das Jugendamt informieren.', c:'mid', f:'Nach drei vergeblichen Versuchen vertretbar. Die Eltern sollen aber in der Regel vorher angehört werden; § 85 Abs. 4 SchG bietet dafür noch einen Weg.'},
+    {t:'Mia bitten, ihrer Mutter auszurichten, dass sie endlich kommen muss.', c:'no', f:'Damit machen Sie Mia zur Botin in einem Konflikt der Erwachsenen – ein Loyalitätskonflikt, den sie nicht tragen sollte.'},
+    {t:'Abwarten, bis sich die Mutter von selbst meldet.', c:'no', f:'Die Anhaltspunkte sind festgestellt. Jetzt muss gehandelt werden.'}]},
+  {lab:'Elterngespräch', type:'multi', text:'Nach der erneuten Einladung kommt die Mutter. Sie weint. Seit Monaten sei sie krankgeschrieben und komme morgens kaum aus dem Bett. Sie schäme sich. Vom Jugendamt will sie nichts wissen.', q:'Was gehört in dieses Gespräch? Wählen Sie alles, was passt.', o:[
+    {t:'Ihre Sorge um Mia konkret benennen – mit Beobachtungen, ohne Vorwurf.', ok:true, f:'Konkrete Beobachtungen sind schwerer abzuwehren als Bewertungen und verletzen weniger.'},
+    {t:'Anerkennen, wie schwer die Lage für sie ist, und die Stärken der Familie benennen.', ok:true, f:'Wer sich verstanden fühlt, kann Hilfe eher annehmen.'},
+    {t:'Gemeinsam bei der Erziehungsberatung anrufen oder einen Termin beim Allgemeinen Sozialen Dienst vereinbaren.', ok:true, f:'Kleine, konkrete Schritte – am besten noch im Gespräch.'},
+    {t:'Auf ärztliche Hilfe für sie selbst hinweisen, etwa die Hausärztin.', ok:true, f:'Ihre Erschöpfung braucht eigene Hilfe. Hinweisen ja, diagnostizieren nein.'},
+    {t:'Eine Vereinbarung mit Frist und Folgetermin treffen – und sagen, was passiert, wenn sie nicht klappt.', ok:true, f:'Transparenz schützt die Beziehung: Die Mutter weiß, woran sie ist.'},
+    {t:'Ihr sagen, dass sie depressiv ist und eine Therapie braucht.', ok:false, f:'Eine Diagnose ist nicht Ihre Aufgabe – und sie beschämt.'},
+    {t:'Versprechen, dass das Jugendamt auf keinen Fall eingeschaltet wird.', ok:false, f:'Das können Sie nicht versprechen. Ehrlich bleiben, auch wenn es schwerfällt.'}]},
+  {lab:'Zwei Wochen später', type:'single', text:'Den Termin beim Allgemeinen Sozialen Dienst hat die Mutter nicht wahrgenommen. Mia kommt wieder ohne Frühstück und erzählt, dass Leon seit einer Woche nicht in der Kita war, weil ihn niemand hinbringt.', q:'Was tun Sie jetzt?', rec:0, o:[
+    {t:'Die Schulleitung informiert das Jugendamt; die Mutter wird vorher darüber informiert.', c:'ok', f:'Das Vorgehen nach § 4 Abs. 1 KKG war erfolglos, und die Gefährdung nimmt zu – jetzt auch für Leon. Der Hinweis vorab ist Pflicht, solange er die Kinder nicht gefährdet.'},
+    {t:'Die Schulleitung informiert das Jugendamt, ohne der Mutter etwas zu sagen.', c:'mid', f:'Die Mitteilung ist richtig. Ohne Hinweis an die Mutter geht es aber nur, wenn der Hinweis den Schutz der Kinder gefährden würde – dafür gibt es hier keine Anzeichen.'},
+    {t:'Ein drittes Elterngespräch anbieten.', c:'no', f:'Die Vereinbarung ist gescheitert, und jetzt ist auch Leon betroffen. Weitere Gespräche ohne Jugendamt verzögern die Hilfe.'},
+    {t:'Selbst bei der Familie zu Hause vorbeischauen.', c:'no', f:'Ein Hausbesuch ist nicht Aufgabe der Lehrkraft. Das Jugendamt verschafft sich selbst einen Eindruck.'}]},
+  {lab:'Mitteilung', type:'multi', text:'Die Schulleiterin bereitet die Mitteilung an das Jugendamt vor und bittet Sie um Ihre Unterlagen.', q:'Was gehört in die Mitteilung? Wählen Sie alles, was passt.', o:[
+    {t:'Konkrete Beobachtungen mit Datum', ok:true, f:'Das Jugendamt braucht nachvollziehbare Anhaltspunkte.'},
+    {t:'Mias Äußerungen, möglichst wörtlich', ok:true, f:'Wörtliche Zitate sagen mehr als Zusammenfassungen.'},
+    {t:'Die bisherigen Schritte: Gespräche, Vereinbarung, Beratung durch die ieF', ok:true, f:'Daran sieht das Jugendamt, was schon versucht wurde.'},
+    {t:'Eine Ansprechperson an der Schule', ok:true, f:'So kann das Jugendamt die Schule an der Einschätzung beteiligen.'},
+    {t:'Ihre Vermutung, die Mutter sei depressiv – als Tatsache formuliert', ok:false, f:'Vermutungen als solche kennzeichnen, Diagnosen weglassen.'},
+    {t:'Mias vollständige Schülerakte mit allen Noten', ok:false, f:'Weitergegeben werden nur die erforderlichen Daten (§ 4 Abs. 3 KKG).'}]},
+  {lab:'Fazit', type:'fazit'}
+];
+
+/* ------------------------------------------------- Teil 4: Abschluss */
+const PLEN = ['Wann sprechen Sie mit den Eltern – und wann gerade nicht?', 'Welche Entscheidung im Fall Mia war am schwierigsten – und warum?'];
+const ABSCHLUSS = [
+  {q:'Welche Notiz ist eine gute Dokumentation?', o:[
+    {t:'„Mia ist verwahrlost.“', f:'Das ist eine Bewertung. Damit kann niemand sonst etwas anfangen.'},
+    {t:'„Mia wirkt vernachlässigt, die Mutter ist wohl depressiv.“', f:'Eindruck und Vermutung statt Beobachtung – und eine Diagnose steht Ihnen nicht zu.'},
+    {t:'„3.12.: Mia trägt seit Montag dieselbe Kleidung und schläft in der 3. Stunde ein.“', ok:true, f:'Datiert, beschreibend, nachprüfbar.'},
+    {t:'„Mia hat Probleme zu Hause.“', f:'Zu allgemein: Welche Probleme? Woher wissen Sie das?'}]},
+  {q:'Was regelt § 85 Abs. 3 SchG in Baden-Württemberg?', o:[
+    {t:'Jede Lehrkraft muss selbst das Jugendamt anrufen.', f:'Die Vorschrift richtet sich an die Schule als Institution; in der Praxis meldet die Schulleitung.'},
+    {t:'Die Schule soll das Jugendamt bei gewichtigen Anhaltspunkten informieren – in der Regel nach Anhörung der Eltern.', ok:true, f:'Eine Soll-Vorschrift für die Schule. Sie ergänzt die Befugnis der einzelnen Lehrkraft aus § 4 KKG.'},
+    {t:'Die Schule darf das Jugendamt nur mit Zustimmung der Eltern informieren.', f:'Die Eltern werden angehört; ihre Zustimmung ist nicht nötig.'},
+    {t:'Die Schule muss jeden Verdacht der Polizei melden.', f:'Eine Anzeigepflicht gibt es nicht. Ansprechpartner ist das Jugendamt.'}]},
+  {q:'Sie haben gewichtige Anhaltspunkte und wollen sich beraten. Was gilt?', o:[
+    {t:'Sie dürfen mit niemandem sprechen – Schweigepflicht.', f:'Zu streng: Innerhalb der Schule ist der Austausch erlaubt, soweit er für den Schutz des Kindes nötig ist.'},
+    {t:'Sie dürfen sich mit der Schulleitung austauschen und eine ieF pseudonymisiert beraten lassen.', ok:true, f:'So viel wie nötig, so wenig wie möglich – und nach außen nur pseudonymisiert.'},
+    {t:'Sie dürfen den Fall mit Namen in großer Runde im Lehrerzimmer besprechen.', f:'Nur mit den Beteiligten, die es wissen müssen.'},
+    {t:'Sie brauchen dafür die Zustimmung der Eltern.', f:'Die Beratung durch die ieF ist ohne Zustimmung möglich, weil sie pseudonymisiert erfolgt (§ 4 Abs. 2 KKG).'}]},
+  {q:'Was passiert nach einer Mitteilung an das Jugendamt?', o:[
+    {t:'Die Schule ist raus – das Jugendamt übernimmt allein.', f:'Das Jugendamt soll die meldende Lehrkraft beteiligen, und das Kind bleibt in Ihrer Klasse.'},
+    {t:'Das Jugendamt soll Sie an der Einschätzung beteiligen und Ihnen zurückmelden, ob es tätig geworden ist.', ok:true, f:'§ 8a Abs. 1 SGB VIII und § 4 Abs. 4 KKG.'},
+    {t:'Das Kind wird in der Regel sofort in Obhut genommen.', f:'Die Inobhutnahme ist die Ausnahme bei dringender Gefahr. Meist geht es um Hilfen.'},
+    {t:'Die Eltern erfahren nie, von wem die Mitteilung kommt.', f:'In der Regel werden sie vorab informiert – Transparenz ist der Normalfall.'}]},
+  {q:'Ein Kind erzählt Ihnen von Gewalt zu Hause. Was ist Ihre Rolle?', o:[
+    {t:'Genau nachfragen, damit die Aussage vollständig ist.', f:'Eine Befragung ist Aufgabe von Fachleuten; Nachbohren kann die Aussage verfälschen.'},
+    {t:'Zuhören, glauben, nichts versprechen und das Gesagte möglichst wörtlich notieren.', ok:true, f:'Zuhören und dokumentieren – nicht ermitteln.'},
+    {t:'Die Eltern noch am selben Tag zur Rede stellen.', f:'Das kann das Kind gefährden – besonders, wenn ein Elternteil selbst verdächtigt wird.'},
+    {t:'Das Kind bitten, alles aufzuschreiben und zu unterschreiben.', f:'Das setzt das Kind unter Druck und ist nicht Ihre Aufgabe.'}]}
+];
+
+const ST_STEPS = [
+  {id:'recht', label:'1 Muss, soll, darf', min:3},
+  {id:'faelle', label:'2 Fälle', min:10},
+  {id:'mia', label:'3 Transferfall Mia', min:8},
+  {id:'ab', label:'4 Abschluss', min:2}
+];
+
+/* =====================================================================
+   ZUSTAND (bleibt nur in diesem Browser, localStorage)
+   ===================================================================== */
+const KEY = 'kinderschutz-vorgehen-v2';
+function fresh(){ return {v:1, view:'home', step:0,
+  abl:{modal:{}, modalChecked:false, ausn:{}},
+  fall:0, faelle:{},
+  mia:{stage:0, ans:{}, open:[], multi:{}, checked:{}},
+  ab:{}, plen:['','']}; }
+/* Gespeicherten Stand in die frische Struktur übernehmen; Unpassendes wird verworfen. */
+function merge(a, b){
+  if (b === undefined) return a;
+  if (Array.isArray(a)){
+    if (!Array.isArray(b)) return a;
+    if (a.length === 0) return b;
+    if (b.length !== a.length) return a;
+    return a.map((x,i)=> merge(x, b[i]));
+  }
+  if (a && typeof a === 'object'){
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
+    if (Object.keys(a).length === 0) return b;
+    const out = {};
+    for (const k of Object.keys(a)) out[k] = merge(a[k], b[k]);
+    return out;
+  }
+  if (a !== null && b !== null && typeof a !== typeof b) return a;
+  return b;
+}
+function load(){
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ s = null; }
+  const f = fresh();
+  if (!s || s.v !== 1) return f;
+  try { return merge(f, s); } catch(e){ return f; }
+}
+let S = load();
+function saveNow(){ clearTimeout(save.t); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(save.t); save.t = setTimeout(saveNow, 250); }
+window.addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState === 'hidden') saveNow(); });
+const flash = {};
+
+/* =====================================================================
+   HILFSFUNKTIONEN
+   ===================================================================== */
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function setPath(path, val){ const ks = path.split('.'); let o = S; for (let i = 0; i < ks.length - 1; i++) o = o[ks[i]]; o[ks[ks.length-1]] = val; }
+const LETTERS = 'abcdefg';
+function caseBox(who, text){ return `<div class="case"><span class="who">${who}</span><p>${text}</p></div>`; }
+
+/* =====================================================================
+   RENDERN
+   ===================================================================== */
+const $main = document.getElementById('app');
+const $top = document.getElementById('topbar');
+
+function render(scrollTop){
+  $top.innerHTML = topHTML();
+  $main.innerHTML = S.view === 'st' ? stHTML() : homeHTML();
+  if (scrollTop) window.scrollTo(0, 0);
+  save();
+}
+
+function topHTML(){
+  const steps = S.view === 'st' ? ST_STEPS.map((s,i)=>`<button class="pill ${i===S.step?'on':''}" data-act="goStep" data-i="${i}">${s.label}</button>`).join('') : '';
+  return `<button class="brand" data-act="home">Kinderschutz: Vorgehen in der Schule<small>Übung zu dritt</small></button><nav class="steps">${steps}</nav>`;
+}
+
+function navHTML(){
+  const prev = S.step > 0 ? `<button class="btn ghost" data-act="prev">← ${ST_STEPS[S.step-1].label}</button>` : `<button class="btn ghost" data-act="home">← Start</button>`;
+  const next = S.step < ST_STEPS.length - 1 ? `<button class="btn" data-act="next">${ST_STEPS[S.step+1].label} →</button>` : '';
+  return `<div class="nav no-print">${prev}${next}</div>`;
+}
+function stEyebrow(txt){ return `<div class="eyebrow">${txt}<span class="time">ca. ${ST_STEPS[S.step].min} Min.</span></div>`; }
+
+/* ---------------------------------------------------------------- Start */
+function homeHTML(){
+  return `
+  <div class="card hero">
+    <div class="eyebrow">Kinderschutz in der schulischen Praxis · Übung</div>
+    <h1>Vorgehen bei Verdacht auf Kindeswohlgefährdung</h1>
+    <p>Sie bearbeiten die Übung <b>in der Sitzung zu dritt</b> an einem Laptop. Besprechen Sie jede Entscheidung, bevor Sie klicken.</p>
+  </div>
+  <div class="card"><div class="eyebrow">In der Sitzung · zu dritt<span class="time">ca. 23 Min.</span></div>
+    <h3>Übung in der Sitzung</h3>
+    <p>Sie haben den Ablauf zu zweit erarbeitet und den Input gehört. Jetzt wenden Sie beides an.</p>
+    <table class="plan"><thead><tr><th>Schritt</th><th>Was passiert</th><th>Min.</th></tr></thead><tbody>
+      <tr><td>1 Muss, soll, darf</td><td>Was schreibt das Gesetz vor – und wann gilt die Ausnahme?</td><td>3</td></tr>
+      <tr><td>2 Fälle</td><td>sieben Kinder: Wie schätzen Sie ein? Was tun Sie als Nächstes?</td><td>10</td></tr>
+      <tr><td>3 Transferfall</td><td>Mia – Woche für Woche entscheiden</td><td>8</td></tr>
+      <tr><td>4 Abschluss</td><td>zwei Fragen für das Plenum; Wissensfragen, wenn Zeit bleibt</td><td>2</td></tr>
+    </tbody></table>
+    <div class="row"><button class="btn" data-act="startSt" data-i="0">Übung starten</button></div></div>
+  <div class="card small muted">Ihre Eingaben bleiben nur in diesem Browser auf diesem Gerät; nichts wird übertragen.
+    ${flash.reset ? '<button class="linkbtn" data-act="reset">Wirklich alle Eingaben löschen? Ja, löschen</button>' : '<button class="linkbtn" data-act="reset">Alle Eingaben löschen</button>'}<br>
+    Die Fälle sind erfunden. Die Einschätzungen in der App sind keine Musterlösung, sondern eine begründete Lesart; andere Gewichtungen sind diskutierbar.</div>`;
+}
+
+/* ---------------------------------------------------------------- Quiz */
+function quizHTML(list, store, prefix){
+  return list.map((q,qi)=>{
+    const ch = store[qi], answered = ch !== undefined && ch !== null;
+    const correct = q.o.findIndex(o=>o.ok);
+    const opts = q.o.map((o,oi)=>{
+      let cls = 'opt';
+      if (answered){ if (o.ok) cls += ' right'; else if (oi === ch) cls += ' wrong'; }
+      return `<button class="${cls}" data-act="quiz" data-p="${prefix}" data-q="${qi}" data-o="${oi}" ${answered?'disabled':''}><span class="lt">${LETTERS[oi]})</span>${o.t}</button>`;
+    }).join('');
+    let fb = '';
+    if (answered){
+      const c = q.o[ch];
+      fb = c.ok ? `<div class="fb ok"><b>Richtig.</b> ${c.f}</div>`
+                : `<div class="fb no"><p><b>Nicht ganz.</b> ${c.f}</p><p><b>Richtig ist ${LETTERS[correct]}):</b> ${q.o[correct].f}</p></div>`;
+    }
+    return `<div class="q"><div class="qt">${list.length > 1 ? (qi+1) + '. ' : ''}${q.q}</div><div class="choice">${opts}</div>${fb}</div>`;
+  }).join('');
+}
+function quizScore(list, store){
+  const keys = Object.keys(store).filter(k => store[k] !== null && store[k] !== undefined);
+  const r = keys.filter(k=> list[k] && list[k].o[store[k]] && list[k].o[store[k]].ok).length;
+  return {n: keys.length, r};
+}
+
+/* ---------------------------------------------------------------- Übung */
+function stHTML(){
+  const id = ST_STEPS[S.step].id;
+  if (id === 'recht') return stRecht();
+  if (id === 'faelle') return stFaelle();
+  if (id === 'mia') return stMia();
+  return stAb();
+}
+
+/* ---------- Teil 1 */
+function stRecht(){
+  const a = S.abl, m = a.modal, mAll = MODAL.every((_,i)=> m[i]);
+  const modalRows = MODAL.map((x,i)=>{
+    const sel = m[i];
+    const chips = MODAL_OPTS.map(o=>{
+      let cls = 'opt';
+      if (sel === o) cls += ' sel';
+      if (a.modalChecked && o === x.r) cls += ' right';
+      if (a.modalChecked && sel === o && o !== x.r) cls += ' wrong';
+      return `<button class="${cls}" data-act="modal" data-i="${i}" data-v="${o}" ${a.modalChecked?'disabled':''}>${o}</button>`;
+    }).join('');
+    const fb = a.modalChecked ? `<div class="fb ${sel===x.r?'ok':'no'}"><b>${sel===x.r ? 'Richtig.' : `Richtig ist: ${x.r}.`}</b> ${x.f}</div>` : '';
+    return `<div class="mrow"><div>${x.t}</div><div class="chips">${chips}</div>${fb}</div>`;
+  }).join('');
+  const modalBtn = a.modalChecked ? '' : `<div class="row no-print"><button class="btn" data-act="modalCheck" ${mAll?'':'disabled'}>Prüfen</button></div>`;
+  return `${stEyebrow('Teil 1 · Muss, soll, darf')}
+  <h1>Was schreibt das Gesetz vor?</h1>
+  <div class="hint small">Grundlage sind § 4 KKG und § 85 SchG. Denken Sie an einen Fall wie Mia: gewichtige Anhaltspunkte, aber keine akute Gefahr.</div>
+  <div class="card"><h3>A · Muss, soll oder darf?</h3>
+    <p class="small muted">Ordnen Sie jedem Schritt zu, was das Gesetz der Lehrkraft bzw. der Schule vorgibt.</p>
+    ${modalRows}
+    <div class="fuss">${MODAL_FUSS}</div>
+    ${modalBtn}
+  </div>
+  <div class="card"><h3>B · Die Ausnahme</h3>${quizHTML(AUSN, a.ausn, 'ausn')}</div>
+  ${navHTML()}`;
+}
+
+/* ---------- Teil 2 */
+function verdict(chosen, best, acc){
+  if (chosen === best) return ['ok', 'Passt.'];
+  if (acc.includes(chosen)) return ['mid', 'Vertretbar.'];
+  return ['no', 'Hier weichen Sie ab.'];
+}
+function stFaelle(){
+  const i = S.fall;
+  const prog = `<div class="prog">${FAELLE.map((_,j)=>`<span class="${j===i?'on':(S.faelle[j]&&S.faelle[j].c?'done':'')}"></span>`).join('')}</div>`;
+  if (i >= FAELLE.length){
+    let a = 0, b = 0;
+    FAELLE.forEach((f,j)=>{ const s = S.faelle[j]; if (s && s.c){ if (s.a === f.a || f.accA.includes(s.a)) a++; if (s.b === f.b || f.accB.includes(s.b)) b++; } });
+    return `${stEyebrow('Teil 2 · Fälle')}<h1>Auswertung</h1>${prog}
+    <div class="card"><p class="score">Einschätzung (passend oder vertretbar): ${a} von ${FAELLE.length} · Nächster Schritt (passend oder vertretbar): ${b} von ${FAELLE.length}</p>
+    <p>Besprechen Sie kurz: Bei welchem Fall waren Sie sich am wenigsten einig – und an welchem Detail hing die Entscheidung?</p></div>
+    <div class="nav"><button class="btn ghost" data-act="fallGo" data-i="${FAELLE.length-1}">← letzter Fall</button><button class="btn" data-act="next">Transferfall Mia →</button></div>`;
+  }
+  const f = FAELLE[i];
+  const s = S.faelle[i] || (S.faelle[i] = {a:null, b:null, c:false});
+  let fb = '';
+  if (s.c){
+    const v1 = verdict(s.a, f.a, f.accA), v2 = verdict(s.b, f.b, f.accB);
+    fb = `<div class="fb ${v1[0]}"><b>${v1[1]}</b> ${s.a !== f.a ? `Unsere Einschätzung: <i>${Q1[f.a]}</i>. ` : ''}${f.f1}</div>
+          <div class="fb ${v2[0]}"><b>${v2[1]}</b> ${s.b !== f.b ? `Unser Vorschlag: <i>${Q2[f.b]}</i>. ` : ''}${f.f2}</div>`;
+  }
+  const cls = (j, sel, best, acc) => {
+    let c = 'opt' + (sel === j ? ' sel' : '');
+    if (s.c && j === best) c += ' right';
+    if (s.c && sel === j && j !== best && !acc.includes(j)) c += ' wrong';
+    return c;
+  };
+  return `${stEyebrow(`Teil 2 · Fall ${i+1} von ${FAELLE.length}`)}
+  <h1>Wie schätzen Sie ein?</h1>${prog}
+  <div class="hint small">Fragen Sie zuerst: Gibt es <b>konkrete</b> Anhaltspunkte? Steht ein Schaden <b>unmittelbar</b> bevor? Und würde ein Gespräch mit den Eltern das Kind <b>gefährden</b>?</div>
+  ${caseBox(f.who, f.text)}
+  <div class="card"><h3>1 · Einschätzung</h3>
+    <div class="choice">${Q1.map((q,j)=>`<button class="${cls(j, s.a, f.a, f.accA)}" data-act="fSel" data-w="a" data-v="${j}" ${s.c?'disabled':''}>${q}</button>`).join('')}</div>
+    <h3>2 · Ihr nächster Schritt</h3>
+    <div class="choice">${Q2.map((q,j)=>`<button class="${cls(j, s.b, f.b, f.accB)}" data-act="fSel" data-w="b" data-v="${j}" ${s.c?'disabled':''}>${q}</button>`).join('')}</div>
+    ${s.c ? fb : `<div class="row"><button class="btn" data-act="fCheck" ${s.a===null||s.b===null?'disabled':''}>Prüfen</button><span class="small muted">Erst gemeinsam entscheiden, dann prüfen.</span></div>`}
+  </div>
+  <div class="nav">${i>0?`<button class="btn ghost" data-act="fallGo" data-i="${i-1}">← Fall ${i}</button>`:'<span></span>'}${s.c?`<button class="btn" data-act="fallGo" data-i="${i+1}">${i+1<FAELLE.length?`Fall ${i+2} →`:'Auswertung →'}</button>`:''}</div>`;
+}
+
+/* ---------- Teil 3 */
+function singleHTML(s, st){
+  const ch = S.mia.ans[st], answered = ch !== undefined && ch !== null;
+  const next = `<div class="row"><button class="btn" data-act="miaStage" data-v="${st+1}">Weiter: ${MIA[st+1].lab} →</button></div>`;
+  return `<div class="card"><h3>${s.q}</h3>
+    <div class="choice">${s.o.map((o,j)=>`<button class="opt ${ch===j?'sel':''}" data-act="miaAns" data-v="${j}" ${answered?'disabled':''}>${o.t}</button>`).join('')}</div>
+    ${answered ? `<div class="fb ${s.o[ch].c}">${s.o[ch].f}</div>${ch !== s.rec ? `<div class="fb ok"><b>Empfohlen:</b> ${s.o[s.rec].t} ${s.o[s.rec].f}</div>` : ''}${next}` : ''}
+  </div>`;
+}
+function multiHTML(s, st){
+  const sel = S.mia.multi[st] || [], checked = !!S.mia.checked[st];
+  const next = `<div class="row"><button class="btn" data-act="miaStage" data-v="${st+1}">Weiter: ${MIA[st+1].lab} →</button></div>`;
+  return `<div class="card"><h3>${s.q}</h3>
+    <div class="choice">${s.o.map((o,j)=>{
+      const on = sel.includes(j);
+      let cls = 'chk' + (on ? ' sel' : '');
+      if (checked) cls += o.ok ? ' right' : (on ? ' wrong' : '');
+      const fb = checked ? `<div class="fb ${o.ok ? (on?'ok':'mid') : (on?'no':'ok')}" style="margin:.1rem 0 .4rem">${o.ok ? (on?'<b>Ja.</b> ':'<b>Hätte dazugehört.</b> ') : (on?'<b>Eher nicht.</b> ':'<b>Richtig weggelassen.</b> ')}${o.f}</div>` : '';
+      return `<button class="${cls}" data-act="miaMulti" data-i="${j}" ${checked?'disabled':''}><span class="box"></span><span>${o.t}</span></button>${fb}`;
+    }).join('')}</div>
+    ${checked ? next : `<div class="row"><button class="btn" data-act="miaCheck" ${sel.length?'':'disabled'}>Prüfen</button></div>`}
+  </div>`;
+}
+function fazitHTML(){
+  return `<div class="kern"><h3>Fazit</h3><ul>
+    <li><b>Mias Weg:</b> beobachten und dokumentieren → Schulleitung und ieF → Gespräch mit Mia und mit der Mutter → Vereinbarung mit Frist → Mitteilung an das Jugendamt, als sich nichts änderte – mit Hinweis an die Mutter vorab.</li>
+    <li><b>Der Ablauf ist kein Automatismus:</b> Bei akuter Gefahr oder wenn ein Elternteil selbst verdächtigt wird, entfällt das Elterngespräch oder kommt später.</li>
+    <li><b>Nach der Mitteilung:</b> Das Jugendamt schätzt die Gefährdung ein, soll Sie daran beteiligen und Ihnen zurückmelden, ob es tätig geworden ist (§ 8a Abs. 1 SGB VIII, § 4 Abs. 4 KKG). Für Mias Familie heißt das wahrscheinlich: Hilfe – bis hin zur Hilfeplankonferenz.</li>
+    <li><b>Und Mia sitzt morgen wieder in Ihrer Klasse.</b> Jetzt braucht sie vor allem eine verlässliche Lehrkraft.</li>
+  </ul></div>
+  <div class="nav"><span></span><button class="btn" data-act="next">Abschluss →</button></div>`;
+}
+function stMia(){
+  const m = S.mia, st = Math.min(m.stage, MIA.length - 1), s = MIA[st];
+  const prog = `<div class="prog">${MIA.map((_,j)=>`<span class="${j===st?'on':(j<st?'done':'')}"></span>`).join('')}</div>`;
+  let body = '';
+  if (s.type === 'fazit') body = fazitHTML();
+  else {
+    body += s.start ? caseBox('Mia, 8 Jahre, 2. Klasse', MIA_START) : `<details class="small muted" style="margin:0 0 .8rem"><summary>Ausgangslage noch einmal lesen</summary><p>${MIA_START}</p></details>`;
+    if (s.text) body += caseBox(s.lab, s.text);
+    if (s.type === 'cards'){
+      const all = m.open.length === s.cards.length;
+      body += `<p>Öffnen Sie die drei Informationen nacheinander.</p>
+      <div class="cards">${s.cards.map((c,j)=> m.open.includes(j)
+        ? `<div class="icard"><span class="h">${j+1} · ${c.h}</span>${c.t}</div>`
+        : `<button class="icard closed" data-act="miaOpen" data-i="${j}"><span class="h">${j+1} · ${c.h}</span><span class="muted small">Klicken zum Aufdecken</span></button>`).join('')}</div>`;
+      body += all ? `<div style="margin-top:1rem">${singleHTML(s, st)}</div>` : `<div class="row"><span class="small muted">${m.open.length} von ${s.cards.length} Karten offen</span></div>`;
+    } else if (s.type === 'single') body += singleHTML(s, st);
+    else if (s.type === 'multi') body += multiHTML(s, st);
+  }
+  return `${stEyebrow(`Teil 3 · ${s.lab}`)}<h1>Transferfall: Mia</h1>${prog}${body}
+  ${st > 0 ? `<div class="row no-print"><button class="linkbtn" data-act="miaStage" data-v="${st-1}">← zurück zu: ${MIA[st-1].lab}</button></div>` : ''}
+  ${s.type === 'fazit' ? '' : navHTML()}`;
+}
+
+/* ---------- Teil 4 */
+function stAb(){
+  const sc = quizScore(ABSCHLUSS, S.ab);
+  return `${stEyebrow('Teil 4 · Abschluss')}
+  <h1>Abschluss</h1>
+  <div class="card"><h3>Für das Plenum</h3>
+    <p class="small muted">Notieren Sie je eine Antwort Ihrer Gruppe.</p>
+    ${PLEN.map((q,i)=>`<p style="${i?'margin-top:.8rem':''}"><b>${i+1}. ${q}</b></p><textarea data-bind="plen.${i}" rows="2">${esc(S.plen[i])}</textarea>`).join('')}
+  </div>
+  <div class="stop"><b>Stopp.</b> Gleich geht es im Plenum weiter. Bringen Sie Ihre beiden Antworten mit.</div>
+  <h2>Wenn Zeit bleibt: Wissensfragen</h2>
+  <p class="small muted">Sie können die Fragen auch nach der Sitzung allein beantworten.</p>
+  <div class="card">${quizHTML(ABSCHLUSS, S.ab, 'ab')}</div>
+  ${sc.n === ABSCHLUSS.length ? `<div class="card"><span class="score">${sc.r} von ${ABSCHLUSS.length} beim ersten Versuch.</span></div>` : ''}
+  ${navHTML()}`;
+}
+
+/* =====================================================================
+   EREIGNISSE
+   ===================================================================== */
+document.addEventListener('input', ev=>{
+  const el = ev.target;
+  if (!el.dataset || !el.dataset.bind) return;
+  setPath(el.dataset.bind, el.value);
+  save();
+});
+
+document.addEventListener('click', ev=>{
+  const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const d = el.dataset, act = d.act;
+  if (act !== 'reset') flash.reset = false;
+  const a = S.abl;
+  switch (act){
+    case 'home': S.view = 'home'; return render(true);
+    case 'startSt': S.view = 'st'; S.step = +d.i; return render(true);
+    case 'goStep': S.step = +d.i; return render(true);
+    case 'next': S.step = Math.min(ST_STEPS.length - 1, S.step + 1); return render(true);
+    case 'prev': S.step = Math.max(0, S.step - 1); return render(true);
+    case 'modal': if (!a.modalChecked) a.modal[d.i] = d.v; return render();
+    case 'modalCheck': if (MODAL.every((_,i)=> a.modal[i])) a.modalChecked = true; return render();
+    case 'quiz': { const store = d.p === 'ausn' ? a.ausn : S.ab; if (store[d.q] === undefined || store[d.q] === null) store[d.q] = +d.o; return render(); }
+    case 'fSel': { const s = S.faelle[S.fall]; if (!s || s.c) return; s[d.w] = +d.v; return render(); }
+    case 'fCheck': { const s = S.faelle[S.fall]; if (s && s.a !== null && s.b !== null) s.c = true; return render(); }
+    case 'fallGo': S.fall = Math.max(0, Math.min(FAELLE.length, +d.i)); return render(true);
+    case 'miaAns': { const st = S.mia.stage; if (S.mia.ans[st] === undefined || S.mia.ans[st] === null) S.mia.ans[st] = +d.v; return render(); }
+    case 'miaStage': S.mia.stage = Math.max(0, Math.min(MIA.length - 1, +d.v)); return render(true);
+    case 'miaOpen': if (!S.mia.open.includes(+d.i)) S.mia.open.push(+d.i); return render();
+    case 'miaMulti': { const st = S.mia.stage; if (S.mia.checked[st]) return; const arr = S.mia.multi[st] || (S.mia.multi[st] = []); const i = +d.i, p = arr.indexOf(i); if (p >= 0) arr.splice(p, 1); else arr.push(i); return render(); }
+    case 'miaCheck': { const st = S.mia.stage; if ((S.mia.multi[st] || []).length) S.mia.checked[st] = true; return render(); }
+    case 'reset':
+      if (!flash.reset){ flash.reset = true; return render(); }
+      flash.reset = false; S = fresh(); try { localStorage.removeItem(KEY); } catch(e){} return render(true);
+  }
+});
+
+render();
+</script>
+</body>
+</html>
